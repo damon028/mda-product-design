@@ -77,31 +77,111 @@ mda-product-design/
 
 ## Installation
 
-### Option 1: Using `skills` CLI (Recommended)
+### Option 1: Universal `skills` CLI (Recommended — 75+ Coding Agents)
+
+Works out of the box across **Claude Code, OpenAI Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, Cline, Roo Code**, and more:
 
 ```bash
+# Interactive project-level install (prompts you to pick target agents)
 npx skills add damon028/mda-product-design
+
+# Global install across all projects (-g), optionally targeting a specific agent (-a)
+npx skills add damon028/mda-product-design -g
+npx skills add damon028/mda-product-design -g -a claude-code
 ```
 
-### Option 2: Claude Code
-
-Install globally for all projects, or locally inside a single repository:
+### Option 2: Gemini CLI (Native Commands)
 
 ```bash
-# Global installation
+# Install globally for your user account (default) or restrict to current workspace
+gemini skills install https://github.com/damon028/mda-product-design.git
+gemini skills install https://github.com/damon028/mda-product-design.git --scope workspace
+
+# Or link a local checkout via symlink for live edits
+gemini skills link /path/to/mda-product-design
+```
+
+### Option 3: Direct Git Clone / Symlink per Coding Agent
+
+Because `mda-product-design` follows the open [Agent Skills Specification](https://agentskills.io), you can clone or symlink the folder directly into any agent's skill directory:
+
+| Coding Agent | Project Path (Repo-Scoped) | Global Path (User-Scoped) |
+| :--- | :--- | :--- |
+| **Claude Code** | `.claude/skills/mda-product-design` | `~/.claude/skills/mda-product-design` |
+| **OpenAI Codex** | `.agents/skills/mda-product-design` *(or `.codex/skills/...`)* | `~/.agents/skills/mda-product-design` *(or `~/.codex/skills/...`)* |
+| **Cursor** | `.cursor/skills/mda-product-design` *(also reads `.agents/skills/` & `.claude/skills/`)* | `~/.cursor/skills/mda-product-design` |
+| **GitHub Copilot / VS Code** | `.github/skills/mda-product-design` *(also reads `.agents/skills/` & `.claude/skills/`)* | `~/.copilot/skills/mda-product-design` |
+| **Gemini CLI** | `.gemini/skills/mda-product-design` *(or `.agents/skills/...`)* | `~/.gemini/skills/mda-product-design` *(or `~/.agents/skills/...`)* |
+| **Windsurf** | `.windsurf/skills/mda-product-design` | `~/.codeium/windsurf/skills/mda-product-design` |
+| **OpenCode** | `.opencode/skills/mda-product-design` *(or `.agents/skills/...`)* | `~/.config/opencode/skills/mda-product-design` |
+| **Cline / Roo Code** | `.cline/skills/mda-product-design` / `.roo/skills/mda-product-design` | `~/.agents/skills/mda-product-design` |
+
+> **Tip:** Installing once into `~/.agents/skills/mda-product-design` (global) or `.agents/skills/mda-product-design` (project) automatically serves **Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and Cline** simultaneously. Expose it to Claude Code via a symlink into `~/.claude/skills/`.
+
+```bash
+# Example: Global Git clone (replace ~/.claude/skills with any target directory above)
 mkdir -p ~/.claude/skills
 git clone https://github.com/damon028/mda-product-design.git ~/.claude/skills/mda-product-design
 
-# Or symlink from an existing local checkout
+# Or symlink a single local checkout across multiple agents
 ln -sfn /path/to/mda-product-design ~/.claude/skills/mda-product-design
+ln -sfn /path/to/mda-product-design ~/.agents/skills/mda-product-design
 ```
 
-### Option 3: OpenAI Codex CLI
+---
 
-```bash
-mkdir -p ~/.codex/skills
-git clone https://github.com/damon028/mda-product-design.git ~/.codex/skills/mda-product-design
-```
+## Updating
+
+- **Via `skills` CLI:**
+  ```bash
+  # Check for upstream updates, then upgrade project-scoped or global (-g) installs
+  npx skills check
+  npx skills update mda-product-design
+  npx skills update -g mda-product-design
+  ```
+- **Via Gemini CLI:**
+  ```bash
+  # Re-run install from GitHub (or `git pull` inside ~/.gemini/skills/mda-product-design, then run `/skills reload` in session)
+  gemini skills install https://github.com/damon028/mda-product-design.git
+  ```
+- **Via Git Clone or Symlink:**
+  ```bash
+  # Direct Git clone (point -C to your agent's skill folder)
+  git -C ~/.claude/skills/mda-product-design pull --ff-only
+  git -C ~/.agents/skills/mda-product-design pull --ff-only
+
+  # Symlinked local checkout: pull once in the source repo to update all linked agents
+  git -C /path/to/mda-product-design pull --ff-only
+  ```
+
+---
+
+## Uninstallation
+
+- **Via `skills` CLI:**
+  ```bash
+  # Remove from current project or globally (-g)
+  npx skills remove mda-product-design
+  npx skills remove -g mda-product-design
+  ```
+- **Via Gemini CLI:**
+  ```bash
+  gemini skills uninstall mda-product-design
+  ```
+- **Via Manual Directory / Symlink Removal:**
+  ```bash
+  # Remove global skill folder or symlink for your specific agent(s)
+  rm -rf ~/.claude/skills/mda-product-design
+  rm -rf ~/.agents/skills/mda-product-design
+  rm -rf ~/.codex/skills/mda-product-design
+  rm -rf ~/.cursor/skills/mda-product-design
+  rm -rf ~/.copilot/skills/mda-product-design
+  rm -rf ~/.codeium/windsurf/skills/mda-product-design
+  rm -rf ~/.config/opencode/skills/mda-product-design
+
+  # Or remove project-scoped folders from your repository root
+  rm -rf .claude/skills/mda-product-design .agents/skills/mda-product-design
+  ```
 
 ---
 

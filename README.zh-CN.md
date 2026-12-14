@@ -77,31 +77,111 @@ mda-product-design/
 
 ## 安装指南
 
-### 方式一：通过 `skills` CLI 一键安装（推荐）
+### 方式一：通过 `skills` CLI 跨平台安装（推荐，支持 75+ 编程智能体）
+
+一套命令通配 **Claude Code、OpenAI Codex、Cursor、Gemini CLI、GitHub Copilot、Windsurf、OpenCode、Cline、Roo Code** 等主流工具：
 
 ```bash
+# 交互式安装到当前项目（可勾选目标智能体）
 npx skills add damon028/mda-product-design
+
+# 全局安装（-g，所有项目可用），或通过 -a 指定单个智能体
+npx skills add damon028/mda-product-design -g
+npx skills add damon028/mda-product-design -g -a claude-code
 ```
 
-### 方式二：Claude Code 安装
-
-可安装至全局目录（所有项目可用）或通过软链接关联本地维护目录：
+### 方式二：Gemini CLI 原生命令安装
 
 ```bash
-# 全局克隆安装
+# 默认安装到当前用户全局，或添加 --scope workspace 仅安装到当前工作区
+gemini skills install https://github.com/damon028/mda-product-design.git
+gemini skills install https://github.com/damon028/mda-product-design.git --scope workspace
+
+# 本地开发软链接模式（实时生效）
+gemini skills link /path/to/mda-product-design
+```
+
+### 方式三：按智能体目录直接 Git 克隆或软链接
+
+本仓库严格遵循开放的 [Agent Skills 规范](https://agentskills.io)，可直接克隆或软链接至各主流编程智能体的技能目录：
+
+| 编程智能体 | 项目级路径（仅当前仓库生效） | 全局路径（本机所有项目生效） |
+| :--- | :--- | :--- |
+| **Claude Code** | `.claude/skills/mda-product-design` | `~/.claude/skills/mda-product-design` |
+| **OpenAI Codex** | `.agents/skills/mda-product-design` *(或 `.codex/skills/...`)* | `~/.agents/skills/mda-product-design` *(或 `~/.codex/skills/...`)* |
+| **Cursor** | `.cursor/skills/mda-product-design` *(同时兼容读取 `.agents/skills/` 与 `.claude/skills/`)* | `~/.cursor/skills/mda-product-design` |
+| **GitHub Copilot / VS Code** | `.github/skills/mda-product-design` *(同时兼容读取 `.agents/skills/` 与 `.claude/skills/`)* | `~/.copilot/skills/mda-product-design` |
+| **Gemini CLI** | `.gemini/skills/mda-product-design` *(或 `.agents/skills/...`)* | `~/.gemini/skills/mda-product-design` *(或 `~/.agents/skills/...`)* |
+| **Windsurf** | `.windsurf/skills/mda-product-design` | `~/.codeium/windsurf/skills/mda-product-design` |
+| **OpenCode** | `.opencode/skills/mda-product-design` *(或 `.agents/skills/...`)* | `~/.config/opencode/skills/mda-product-design` |
+| **Cline / Roo Code** | `.cline/skills/mda-product-design` / `.roo/skills/mda-product-design` | `~/.agents/skills/mda-product-design` |
+
+> **多工具共用技巧：** 将本仓库放入 `~/.agents/skills/mda-product-design`（全局）或 `.agents/skills/mda-product-design`（项目级），即可同时被 **Codex、Cursor、GitHub Copilot、Gemini CLI、OpenCode 与 Cline** 自动识别；再向 `~/.claude/skills/` 建一条软链接即可实现全平台单一真源。
+
+```bash
+# 示例：Git 克隆安装（可将 ~/.claude/skills 替换为上表任意目录）
 mkdir -p ~/.claude/skills
 git clone https://github.com/damon028/mda-product-design.git ~/.claude/skills/mda-product-design
 
-# 若本地已检出仓库，可直接建立软链接（一处修改，全局同步）
-ln -sfn /Volumes/Code/Project/mda-product-design ~/.claude/skills/mda-product-design
+# 或从本地检出目录建立多智能体软链接（一处更新，全局同步）
+ln -sfn /path/to/mda-product-design ~/.claude/skills/mda-product-design
+ln -sfn /path/to/mda-product-design ~/.agents/skills/mda-product-design
 ```
 
-### 方式三：OpenAI Codex CLI 安装
+---
 
-```bash
-mkdir -p ~/.codex/skills
-git clone https://github.com/damon028/mda-product-design.git ~/.codex/skills/mda-product-design
-```
+## 升级指南
+
+- **通过 `skills` CLI 升级：**
+  ```bash
+  # 检查上游更新，并升级当前项目或全局（-g）已安装的技能
+  npx skills check
+  npx skills update mda-product-design
+  npx skills update -g mda-product-design
+  ```
+- **通过 Gemini CLI 升级：**
+  ```bash
+  # 重新执行安装覆盖（或在 ~/.gemini/skills/mda-product-design 内执行 git pull，随后在会话中输入 /skills reload）
+  gemini skills install https://github.com/damon028/mda-product-design.git
+  ```
+- **通过 Git 克隆或软链接升级：**
+  ```bash
+  # 直接克隆目录拉取最新提交（将路径替换为你实际安装的智能体目录）
+  git -C ~/.claude/skills/mda-product-design pull --ff-only
+  git -C ~/.agents/skills/mda-product-design pull --ff-only
+
+  # 软链接模式：只需在本地源仓库拉取一次，所有关联智能体即刻同步
+  git -C /path/to/mda-product-design pull --ff-only
+  ```
+
+---
+
+## 卸载指南
+
+- **通过 `skills` CLI 卸载：**
+  ```bash
+  # 卸载项目级或全局（-g）安装的技能
+  npx skills remove mda-product-design
+  npx skills remove -g mda-product-design
+  ```
+- **通过 Gemini CLI 卸载：**
+  ```bash
+  gemini skills uninstall mda-product-design
+  ```
+- **手动移除目录或软链接：**
+  ```bash
+  # 按实际安装的全局目录删除（软链接与克隆目录均适用）
+  rm -rf ~/.claude/skills/mda-product-design
+  rm -rf ~/.agents/skills/mda-product-design
+  rm -rf ~/.codex/skills/mda-product-design
+  rm -rf ~/.cursor/skills/mda-product-design
+  rm -rf ~/.copilot/skills/mda-product-design
+  rm -rf ~/.codeium/windsurf/skills/mda-product-design
+  rm -rf ~/.config/opencode/skills/mda-product-design
+
+  # 或从业务仓库根目录清理项目级技能目录
+  rm -rf .claude/skills/mda-product-design .agents/skills/mda-product-design
+  ```
 
 ---
 
