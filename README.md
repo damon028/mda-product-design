@@ -28,10 +28,10 @@ Adapted from the classic game design **MDA Framework** (Robin Hunicke, Marc LeBl
 
 ## Key Highlights
 
-- **Codebase-Aware Shallow Recon**: Scans manifests, docs, and top-level directory trees first (without blowing up your context window) to ground interactive options in your actual modules—or degrades gracefully to PRD/concept mode.
-- **Compact 2-Round Scoping (`Smart Skip`)**: Never dumps generic essays upfront. Guides you with a crisp `2-3 line diagnosis + A/B/C/D options + custom escape hatch` in at most 2 turns, automatically skipping already-specified dimensions.
+- **Codebase & Monorepo-Aware Shallow Recon**: Scans manifests, docs, and top-level directory trees first (up to depth 3 for `apps/*` / `packages/*` monorepos, without reading full business source upfront) to ground options in your actual modules—or degrades gracefully to PRD/concept mode.
+- **Compact 2-Round Scoping (`Smart Skip` + One-Shot Escape Hatch)**: Never dumps generic essays upfront. Prefers the host agent's native structured question UI when available (falling back to a crisp `2-3 line diagnosis + A/B/C/D options` Markdown block) in at most 2 turns, with automatic smart-skip and a non-interactive one-shot escape hatch.
 - **Cross-Archetype Calibration**: Distinguishes between eliminating micro-friction (Creative/Productivity tools) and preserving **productive friction** (Fintech/B2B SaaS confirmation gates, Learning mastery loops).
-- **Progressive Disclosure Token Economy**: Keeps the core `SKILL.md` under 150 lines and loads domain dictionaries (`references/`) strictly on demand.
+- **Progressive Disclosure Token Economy**: Keeps the core `SKILL.md` around 100 lines and loads domain dictionaries (`references/`) strictly on demand from the skill root.
 
 ---
 
@@ -62,10 +62,13 @@ Classic MDA defines *Aesthetics* as **emotional resonance**, not superficial UI 
 ```text
 mda-product-design/
 ├── SKILL.md                                 # Core engine: 4-phase workflow, lens routing & 4-question gate
-├── references/                              # Loaded strictly on demand during Phase 3
+├── references/                              # Loaded strictly on demand from skill root during Phase 3
 │   ├── software-archetypes.md               # 6 software archetypes (Media, Social, SaaS, Learning, Creative, Games)
 │   ├── ai-agent-collaboration.md            # 4 AI modalities (Inline Copilot, Chat/Artifact, Spatial Canvas, Background)
 │   └── output-templates.md                  # Standardized M->D->A Audit Report & A->D->M Reverse Spec templates
+├── evals/                                   # Trigger & output quality benchmarks (not loaded at runtime)
+│   ├── eval_queries.json                    # 20 positive & near-miss negative trigger evaluation queries
+│   └── evals.json                           # End-to-end workflow test cases with verifiable assertions
 ├── README.md                                # English documentation (not loaded into agent runtime context)
 └── README.zh-CN.md                          # Simplified Chinese documentation
 ```
@@ -87,7 +90,7 @@ Install globally for all projects, or locally inside a single repository:
 ```bash
 # Global installation
 mkdir -p ~/.claude/skills
-git clone git@github.com:damon028/mda-product-design.git ~/.claude/skills/mda-product-design
+git clone https://github.com/damon028/mda-product-design.git ~/.claude/skills/mda-product-design
 
 # Or symlink from an existing local checkout
 ln -sfn /path/to/mda-product-design ~/.claude/skills/mda-product-design
@@ -97,7 +100,7 @@ ln -sfn /path/to/mda-product-design ~/.claude/skills/mda-product-design
 
 ```bash
 mkdir -p ~/.codex/skills
-git clone git@github.com:damon028/mda-product-design.git ~/.codex/skills/mda-product-design
+git clone https://github.com/damon028/mda-product-design.git ~/.codex/skills/mda-product-design
 ```
 
 ---

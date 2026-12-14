@@ -1,0 +1,82 @@
+[
+  {
+    "query": "用 MDA 框架帮我诊断一下当前项目，用户普遍反馈新建卡片和整理目录的操作太重、容易打断思路。",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you review docs/prd-onboarding.md before our sprint planning? Right now we ask new users to fill out a 14-field workspace setup wizard and 60% drop off.",
+    "should_trigger": true
+  },
+  {
+    "query": "我们画布编辑器接入 AI Agent 后，每次 AI 流式生成节点都会自动调用 fitView 抢镜头，而且用户按 Cmd+Z 要按三四十次才能撤回一轮生成，帮我从产品机制上彻底治理一下。",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to design a daily guitar practice feature from scratch so beginners feel steady mastery without resorting to cheesy points, badges, or public leaderboards.",
+    "should_trigger": true
+  },
+  {
+    "query": "Look at packages/editor/src in this monorepo — why does switching between markdown writing and block formatting feel so clunky and high-friction?",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我用 A -> D -> M 逆向设计法推导一个 B2B 财务批量打款审批流，既要日常录入顺畅，又要在高危不可逆操作上保留恰当的确认感。",
+    "should_trigger": true
+  },
+  {
+    "query": "Our social reading app feels like a ghost town because users have stage fright when asked to write long book reviews. How should we redesign the core interaction loop?",
+    "should_trigger": true
+  },
+  {
+    "query": "检查一下这个项目的反机制（anti-mechanics），尤其是侧边栏属性面板平铺了 30 多个开关，用户老是陷入排版强迫症。",
+    "should_trigger": true
+  },
+  {
+    "query": "We're adding an inline AI autocomplete copilot to our SQL workbench, and the ghost text keeps flickering while engineers type fast and hijacking the Tab key. Help us design the interaction contract.",
+    "should_trigger": true
+  },
+  {
+    "query": "Evaluate the Game Feel and perceived latency of our mobile podcast player's chapter scrubbing and sleep-timer experience.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the CSS flexbox overflow bug in src/components/Sidebar.tsx where long filenames push the close button off-screen on Safari.",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把 PostgreSQL 里 orders 表和 line_items 表的慢查询优化一下，现在导出月度 CSV 报表需要 18 秒。",
+    "should_trigger": false
+  },
+  {
+    "query": "Write unit tests with Vitest for our existing CommandHistory undo/redo stack class in src/store/history.ts to reach 95% branch coverage.",
+    "should_trigger": false
+  },
+  {
+    "query": "我们的 MCP Server 在高并发请求下偶发 WebSocket 断连报 ECONNRESET，帮我排查一下 src/transport/ws.ts 的心跳重连代码。",
+    "should_trigger": false
+  },
+  {
+    "query": "Generate a minimalist 512x512 SVG app icon with a dark-mode gradient and geometric crystal motif for our note-taking app.",
+    "should_trigger": false
+  },
+  {
+    "query": "Translate docs/user-guide.md from English into Simplified Chinese and Japanese while keeping all code blocks intact.",
+    "should_trigger": false
+  },
+  {
+    "query": "In Unity C#, my rigidbody character jitters when walking down a 30-degree mesh collider slope — what physics material or fixedDeltaTime setting fixes the collision math?",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一个 GitHub Actions workflow，在每次合并到 main 分支时自动运行 pnpm build 并发布 npm 包。",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert this Figma color palette JSON into Tailwind CSS v4 @theme custom properties inside styles/tokens.css.",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize the key pricing tiers and rate limits of the OpenAI Responses API vs Anthropic Messages API in a quick table.",
+    "should_trigger": false
+  }
+]

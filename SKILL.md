@@ -1,6 +1,10 @@
 ---
 name: mda-product-design
-description: Apply the MDA (Mechanics-Dynamics-Aesthetics) framework to audit existing software or reverse-design new features across any software archetype (consumer media, social, SaaS/B2B, education/gamification, productivity tools, AI agents, and games). Use when the user mentions MDA, 机制-动态-美学, product experience diagnosis, anti-mechanics audit, Game Feel or Flow in apps, human-AI agent collaboration design, or asks to diagnose why a product or feature feels bloated, high-friction, or lacks flow.
+description: Apply the MDA (Mechanics-Dynamics-Aesthetics) framework to audit software UX, eliminate anti-mechanics, or reverse-design features across consumer media, social, B2B SaaS, learning/habit, creative/productivity tools, AI agents, and games. Use when the user mentions MDA, 机制-动态-美学, Game Feel, Flow, anti-mechanics, or human-AI collaboration, or asks to critique a PRD/feature spec, diagnose why a product feels bloated, clunky, or high-friction, fix AI focus-hijacking/undo issues, or design 0-to-1 features without feature stacking (even without naming MDA). Skip for pure CSS/pixel bugfixes, static visual assets, or backend debugging unrelated to UX workflows.
+license: MIT
+metadata:
+  author: damon028
+  version: "0.2.0"
 ---
 
 # MDA Product Design
@@ -15,22 +19,24 @@ description: Apply the MDA (Mechanics-Dynamics-Aesthetics) framework to audit ex
 
 ## Core Workflow
 
-严格按以下四个阶段推进，未经范围确认前不要直接输出长篇大论的泛化分析。
+按以下四个阶段推进。在常规交互式会话中，未经范围收敛前不要直接输出长篇泛化分析；无交互后台环境或一步直出请求按 Phase 2 逃生阀处理。
 
 ### Phase 1: 上下文浅层侦察 (Shallow Recon)
 
 在发起提问前，先快速建立对目标产品的客观认知，严禁在第一阶段通读全量业务源码以免污染上下文：
 
-1. **有项目目录时（代码库模式）：** 仅读取根目录清单（如 `package.json`、`Cargo.toml`、`pyproject.toml`、`Info.plist`）、架构说明（`README.md`、`CLAUDE.md`、`docs/` 概览）及深度不超过 2 层的顶层业务目录树。提取三项信息：所属**软件原型**、**核心业务模块清单**、**是否包含 AI/Agent 模块**。
+1. **有项目目录时（代码库模式）：** 仅读取根目录清单（如 `package.json`、`pnpm-workspace.yaml`、`Cargo.toml`、`pyproject.toml`、`go.mod`、`Info.plist`）、架构说明（`README.md`、`CLAUDE.md`、`AGENTS.md`、`docs/` 概览）及深度不超过 2 层的顶层目录树（若识别为 `apps/*`、`packages/*` 等 Monorepo 结构，可下探至第 3 层子包顶层模块目录，但仍不读取具体业务实现源码）。提取三项信息：所属**软件原型**、**核心业务模块清单**、**是否包含 AI/Agent 模块**。
 2. **无项目目录时（概念/PRD 模式）：** 从用户口述或附件文档中提取产品定位、目标用户与业务形态，初步判定所属**软件原型**。
 
 ### Phase 2: 渐进式交互收敛 (Progressive Scoping)
 
 通过**最多 2 轮**交互式提问锁定分析靶区。
 
-#### 强制提问格式规范
+#### 提问呈现规范（原生结构化控件优先 + 纯文本回退）
 
-每一轮提问都必须严格采用**“简短判断 + A/B/C/D 编号选项 + 自由补充提示”**的三段紧凑格式，禁止发散铺垫：
+1. **先输出简短判断：** 用 2-3 行简述识别到的软件原型、核心栈/业务特征，以及初步观察到的设计张力。
+2. **优先调用宿主原生提问控件：** 若宿主环境提供结构化单选/多选提问工具（如 `AskUserQuestion`、`ask_question` 等交互卡片），优先调用该工具呈现 `A/B/C/D` 选项，降低用户打字输入成本并保持与宿主交互规范一致。
+3. **纯文本回退模板：** 仅当宿主无原生结构化提问工具时，采用以下三段紧凑 Markdown 格式，禁止发散铺垫：
 
 ```markdown
 **当前识别判断：** [用 2-3 行简述识别到的软件原型、核心栈/业务特征，以及初步观察到的设计张力]
@@ -47,25 +53,26 @@ description: Apply the MDA (Mechanics-Dynamics-Aesthetics) framework to audit ex
 
 #### 两轮提问分工与智能跳步 (Smart Skip)
 
-- **智能跳步原则：** 若用户的初始请求已明确指定了“设计方向”或“具体局部模块”，直接跳过已知维度，仅追问缺失项；若方向、局部模块与任务模式均已明确，直接进入 Phase 3。
+- **智能跳步原则：** 若用户的初始请求已明确指定了“设计方向”“具体局部模块”或“任务模式”中的部分维度，直接跳过已知维度，仅追问缺失项；若三者均已明确，直接进入 Phase 3。
+- **无交互 / 一步直出逃生阀：** 若技能运行于无交互环境（如 Subagent 后台委派、自动化批处理评审），或用户明确要求“不用追问，直接输出完整报告”，不要阻塞等待——在输出开头用 2 行声明默认选取的透镜与核心模块假设，直接推进至 Phase 3 与 Phase 4。
 - **第 1 轮提问（定设计方向 + 任务模式）：**
   - `A. 视觉与感官设计 (Visual & Sensory)`
   - `B. 交互与流转设计 (Interaction & Flow)`
   - `C. 功能与系统设计 (Functional & System)`
   - `D. AI Agent 人机协作专项 (Human-AI Collaboration)`（若项目含 AI 能力则展示；否则替换为 `D. 全局核心循环综合体检`）
-  - 同轮顺带提供模式小项：`[1] 存量体验病灶诊断 (M -> D -> A)` 或 `[2] 新特性逆向推导 (A -> D -> M)`。
+  - 同轮顺带确认任务模式：`[1] 存量体验病灶诊断 (M -> D -> A)` 或 `[2] 新特性逆向推导 (A -> D -> M)`。
 - **第 2 轮提问（定局部业务范围）：**
-  - 严禁使用空泛的通用选项。`A / B / C / D` 四个选项必须**锚定 Phase 1 扫描出的真实业务模块、页面路由或核心状态机名称**（无代码库时锚定核心用户旅程节点），并在末尾保留自由补充提示。
+  - 严禁使用空泛的通用选项。`A / B / C / D` 四个选项必须**锚定 Phase 1 扫描出的真实业务模块、页面路由或核心状态机名称**（无代码库时锚定核心用户旅程节点），并保留自由输入空间。
 
 ### Phase 3: 靶向深读与参考库按需加载 (Targeted Deep-Read)
 
 锁定局部靶区后，先补齐证据与方法论词典，再开始推演：
 
 1. **靶向读取源码/文档：** 仅深入读取用户选定局部模块的组件代码、状态定义（Store / Schema）、样式 Token 或接口契约。
-2. **按需加载 `references/` 资源：**
-   - **必读：** 读取 `references/software-archetypes.md`，对齐目标产品所属的软件原型象限与高频反机制。
-   - **条件加载：** 仅当分析涉及 AI 生成、推荐介入或 Agent 读写交互时，读取 `references/ai-agent-collaboration.md`。
-   - **交付前加载：** 读取 `references/output-templates.md`，选择匹配当前任务模式（诊断或逆向设计）的交付模板。
+2. **按需加载技能内置 `references/` 资源**（以下相对路径均以**本 Skill 根目录**为基准，或通过宿主的技能资源读取工具加载，切勿在用户的目标业务仓库根目录中查找 `references/`）：
+   - **必读：** 读取 [references/software-archetypes.md](references/software-archetypes.md)，对齐目标产品所属的软件原型象限与高频反机制。
+   - **条件加载：** 仅当分析涉及 AI 生成、推荐介入或 Agent 读写交互时，读取 [references/ai-agent-collaboration.md](references/ai-agent-collaboration.md)。
+   - **交付前加载：** 读取 [references/output-templates.md](references/output-templates.md)，选择匹配当前任务模式（诊断或逆向设计）的交付模板。
 
 ### Phase 4: MDA 深度推演与可验证结论 (MDA Synthesis)
 
@@ -85,11 +92,11 @@ description: Apply the MDA (Mechanics-Dynamics-Aesthetics) framework to audit ex
 3. **验正交（系统涌现）：** 新机制能否作为通用原语与现有模块自由组合，而非制造孤立的特化补丁？
 4. **验微反馈（Game Feel）：** 状态跃迁、延迟掩蔽与异常恢复是否无需阅读说明文字即可凭直觉感知？
 
-严格参照 `references/output-templates.md` 输出结构化结论，所有改进项必须落实到**具体机制层（M）的增删改动作**（明确到组件、状态字段、交互规则或接口契约）并标注 P0 / P1 优先级。
+严格参照 [references/output-templates.md](references/output-templates.md) 输出结构化结论，所有改进项必须落实到**具体机制层（M）的增删改动作**（明确到组件、状态字段、交互规则或接口契约）并标注 P0 / P1 优先级。
 
 ## Gotchas
 
 - **避免概念科普赘述：** 不要在报告开头向用户背诵 MDA 的历史起源或大富翁案例，直接进入针对目标产品的业务推演。
 - **区分 Aesthetics 与 UI 皮相：** 即使在分析“视觉设计”时，也必须建立 `视觉 Token/动效参数 (M) -> 视线流转与注意力负荷 (D) -> 情绪安定感或冲击力 (A)` 的因果链，不要退化为主观审美点评。
 - **拒绝生搬硬套伪游戏化：** 对非游戏软件应用 MDA，本质是调校心流、反馈确定性与认知负荷，绝不是机械建议用户加上积分、徽章或排行榜。
-- **严控提问轮次与篇幅：** Phase 2 每轮提问保持在 15 行以内，一次只聚焦推进收敛，绝不连珠炮式抛出七八个散乱问题。
+- **严控提问轮次与篇幅：** Phase 2 每轮纯文本提问保持在 15 行以内，一次只聚焦推进收敛，绝不连珠炮式抛出七八个散乱问题。

@@ -28,10 +28,10 @@
 
 ## 核心特性
 
-- **感知项目的浅层侦察（Shallow Recon）**：进入代码库后先轻量扫描配置文件与二级目录树（严控上下文体积），识别软件原型与真实业务模块；无代码环境自动降级为“概念/PRD 模式”。
-- **紧凑克制的两轮收敛提问（支持 `Smart Skip`）**：拒绝一上来输出万字空泛报告。固定采用**“2-3 行识别判断 + A/B/C/D 编号选项 + 自由补充提示”**格式，在 2 轮内精准锁定局部模块，已知维度自动跳步。
+- **兼容 Monorepo 的浅层侦察（Shallow Recon）**：进入代码库后先轻量扫描清单配置与顶层目录树（遇到 `apps/*`、`packages/*` 等 Monorepo 自动下探至子包模块目录，严控上下文体积不提前读全量源码）；无代码环境自动降级为“概念/PRD 模式”。
+- **原生控件优先的两轮收敛提问（`Smart Skip` + 直出逃生阀）**：拒绝一上来输出万字空泛报告。优先调用宿主原生结构化提问卡片（无控件时回退至紧凑 `2-3 行判断 + A/B/C/D 选项` 文本），已知维度自动跳步，同时兼容 Subagent 后台与一步直出指令。
 - **全品类软件普适校准**：覆盖 6 大软件原型，精准区分哪些场景必须“消除微摩擦”（如创作与生产力工具），哪些场景必须保留**“有益阻力（Productive Friction）”**（如金融/SaaS 高危操作确认、深度学习心流挑战）。
-- **渐进式披露（Progressive Disclosure）**：主控 `SKILL.md` 保持在 150 行以内的高密度指令，3 份领域参考词典（`references/`）仅在 Phase 3 按需挂载，最大化节省 Token 预算并聚焦模型注意力。
+- **渐进式披露（Progressive Disclosure）**：主控 `SKILL.md` 保持在 100 行左右的高密度指令，3 份领域参考词典（`references/`）仅在 Phase 3 从技能根目录按需挂载，最大化节省 Token 预算并聚焦模型注意力。
 
 ---
 
@@ -61,11 +61,14 @@ flowchart LR
 
 ```text
 mda-product-design/
-├── SKILL.md                                 # [主控入口] 四阶段推理流、提问格式契约、四问审计红线
-├── references/                              # [按需加载] 仅在 Phase 3 命中对应场景时读取
+├── SKILL.md                                 # [主控入口] 四阶段推理流、原生提问契约、四问审计红线
+├── references/                              # [按需加载] 仅在 Phase 3 命中对应场景时从技能根目录读取
 │   ├── software-archetypes.md               # 6 大软件原型映射矩阵（内容媒体/社交协同/B2B SaaS/教育习惯/创作工具/原生游戏）
 │   ├── ai-agent-collaboration.md            # 全模态 AI Agent 协作机制库（Copilot/Chat双栏/空间画布/后台自主 Agent）
 │   └── output-templates.md                  # 标准化交付模板（《存量体验诊断报告》与《新特性逆向设计规格单》）
+├── evals/                                   # [质量基准] 触发与输出回归评测集（不消耗 Agent 运行时上下文）
+│   ├── eval_queries.json                    # 20 条中英文正负触发用例（含近义防误触负例）
+│   └── evals.json                           # 3 大典型场景端到端评测用例与客观校验断言
 ├── README.md                                # 英文仓库说明（不消耗 Agent 运行时上下文）
 └── README.zh-CN.md                          # 简体中文仓库说明
 ```
@@ -87,7 +90,7 @@ npx skills add damon028/mda-product-design
 ```bash
 # 全局克隆安装
 mkdir -p ~/.claude/skills
-git clone git@github.com:damon028/mda-product-design.git ~/.claude/skills/mda-product-design
+git clone https://github.com/damon028/mda-product-design.git ~/.claude/skills/mda-product-design
 
 # 若本地已检出仓库，可直接建立软链接（一处修改，全局同步）
 ln -sfn /Volumes/Code/Project/mda-product-design ~/.claude/skills/mda-product-design
@@ -97,7 +100,7 @@ ln -sfn /Volumes/Code/Project/mda-product-design ~/.claude/skills/mda-product-de
 
 ```bash
 mkdir -p ~/.codex/skills
-git clone git@github.com:damon028/mda-product-design.git ~/.codex/skills/mda-product-design
+git clone https://github.com/damon028/mda-product-design.git ~/.codex/skills/mda-product-design
 ```
 
 ---

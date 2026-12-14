@@ -1,0 +1,42 @@
+{
+  "skill_name": "mda-product-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我们正在做一款本地优先的双链笔记与白板应用，目前内测用户普遍反馈“随手记一个想法的心理负担太重、整理起来也很顿挫”。请用 MDA 框架帮我做一次体验诊断。（当前无代码库，先按概念模式带我收敛范围）",
+      "expected_output": "A concise Phase 1-2 scoping response that identifies the Productivity/Creative software archetype in 2-3 lines and asks a bounded Round-1 scoping question (via native structured choice tool or compact <=15-line A/B/C/D Markdown block) without dumping a premature full audit report or MDA history lecture.",
+      "assertions": [
+        "Identifies the target product as the Productivity, DevTools & Creative archetype in 2-3 concise lines",
+        "Does not output a full multi-section audit report before scope confirmation",
+        "Presents bounded A/B/C/D design lens options plus an open custom-input escape hatch (either via native structured question tool or compact Markdown under 15 lines)",
+        "Does not include textbook MDA history or Monopoly game explanations",
+        "Responds in Simplified Chinese matching the user's language"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "不用追问，请直接输出完整 MDA 诊断报告。目标模块是我们的无限画布 AI 助手（Spatial Canvas Agent）：目前 AI 生成一组节点时，每收到一个流式 chunk 就同步写一次 SQLite 并调用画布全局 fitView() 强制居中；如果用户同时在拖动或编辑旁边另一个节点，焦点会直接被打断甚至被 AI 覆写；而且一轮生成 8 个节点后用户想反悔，按 Cmd+Z 必须连按几十次才能退干净。",
+      "expected_output": "A direct M -> D -> A Audit Report following Template 1 (honoring the non-interactive/one-shot escape hatch) that maps current mechanics to emergent friction and broken agency, and provides concrete P0 refactoring mechanics with measurable verification criteria.",
+      "assertions": [
+        "Honors the user's explicit one-shot instruction and outputs the full MDA audit report directly without blocking on scoping questions",
+        "Follows the M -> D -> A Audit Report structure with Target Aesthetics, an M -> D -> A causal breakdown table, and prioritized P0/P1 refactoring actions",
+        "Specifies a viewport and active-focus mutex in P0 mechanics (removing forced fitView in favor of a non-intrusive jump beacon and locking human-active editingNodeId/draggingIds)",
+        "Specifies a 3-phase streaming lifecycle or memory-first streaming buffer instead of per-token synchronous SQLite disk writes",
+        "Specifies turn-scoped transactional undo (grouping all tool/stream mutations under a single agentTurnId so one Cmd+Z reverts the entire AI turn)",
+        "Includes concrete, verifiable acceptance criteria (Verification) for every P0 action"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "No follow-up questions needed — please give me a complete A -> D -> M Reverse Design Spec directly. We are designing a 'Daily Algorithm Practice & Consistency' module for a developer learning platform. Historically, users quit permanently the first busy workday they miss and lose a 30-day streak, and developers hate juvenile coin/leaderboard gamification.",
+      "expected_output": "A complete A -> D -> M Reverse Design Specification following Template 2 in English, anchoring Aesthetics in Challenge/Mastery and Personal Narrative, designing micro and long-term loops with forgiving friction calibration, specifying orthogonal mechanics, and explicitly cutting fake gamification and punitive streak resets.",
+      "assertions": [
+        "Honors the one-shot request and outputs the complete A -> D -> M Reverse Spec in English",
+        "Follows Template 2 sections: Step A (Aesthetics Constitution), Step D (Target Dynamics & Loops), Step M (Minimal Orthogonal Mechanics table), and Cut Anti-Mechanics",
+        "Anchors Step A in intrinsic learning aesthetics (such as Challenge/Mastery and Personal Narrative) rather than superficial UI styling",
+        "Includes concrete forgiving mechanics in Step M (such as a low-friction 2-minute starter task, adaptive difficulty/SRS, or streak freeze/grace recovery buffer)",
+        "Explicitly rejects or cuts juvenile points/badges/leaderboards ('chocolate-covered broccoli') and all-or-nothing streak zeroing penalties"
+      ]
+    }
+  ]
+}
